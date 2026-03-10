@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3 Months Letter for Cayanggg</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Segoe Script','Comic Sans MS',cursive;
+  background: linear-gradient(135deg,#fff0f5,#ffe4e1);
+  display:flex; justify-content:center; align-items:center;
+  min-height:100vh; overflow:hidden; position:relative;
+}
+
+/* Envelope container */
+.envelope{
+  width:90%; max-width:600px;
+  perspective:1000px;
+  position:relative;
+  display:flex; justify-content:center; align-items:center;
+  box-shadow:0 0 50px rgba(255,182,193,0.3);
+}
+
+/* Pages */
+.page{
+  background:#fff;
+  border-radius:25px;
+  padding:40px 30px;
+  box-shadow:0 12px 25px rgba(0,0,0,0.25);
+  font-size:18px; line-height:1.6; color:#333;
+  min-height:250px; white-space:pre-wrap;
+  position:absolute; width:100%; max-width:100%;
+  backface-visibility:hidden;
+  transform-style: preserve-3d;
+  transform: rotateY(90deg) scale(0.95);
+  opacity:0;
+  transition: transform 0.8s ease, opacity 0.8s ease;
+  display:flex; justify-content:center; align-items:center;
+  text-align:center;
+}
+
+.page.show{
+  transform: rotateY(0deg) scale(1);
+  opacity:1;
+}
+
+.page-bounce{
+  animation: bounce 0.5s ease;
+}
+
+@keyframes bounce{
+  0%{transform: rotateY(0deg) scale(0.9);}
+  50%{transform: rotateY(0deg) scale(1.05);}
+  100%{transform: rotateY(0deg) scale(1);}
+}
+
+/* Button */
+.button{
+  display:block; margin:20px auto 0;
+  padding:12px 25px; background:#ff69b4; color:white;
+  border:none; border-radius:12px; cursor:pointer;
+  font-size:16px; box-shadow:0 5px 15px rgba(255,105,180,0.3);
+  transition:0.3s;
+}
+.button:hover{background:#ff85c1;}
+
+/* Hearts floating */
+.heart{
+  position:absolute;
+  width:20px;
+  height:20px;
+  background: #ff4d6d;
+  transform: rotate(-45deg);
+  opacity:0.85;
+  filter: drop-shadow(0 0 6px #ff4d6d);
+  animation: float 4s linear forwards;
+}
+.heart::before,
+.heart::after{
+  content:'';
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:#ff4d6d;
+  border-radius:50%;
+}
+.heart::before{top:-10px; left:0;}
+.heart::after{top:0; left:10px;}
+
+@keyframes float{
+  0%{transform: translateY(0) scale(1) rotate(-45deg); opacity:0.85;}
+  50%{transform: translateY(-60px) scale(1.3) rotate(-45deg); opacity:0.6;}
+  100%{transform: translateY(-120px) scale(1.5) rotate(-45deg); opacity:0;}
+}
+
+/* Glow effect */
+.glow{
+  text-shadow:0 0 5px #ffb6c1,0 0 10px #ff69b4;
+  transition:text-shadow 0.5s;
+}
+
+/* Floating particles in background */
+.particle{
+  position:absolute;
+  width:3px;
+  height:3px;
+  background:white;
+  border-radius:50%;
+  opacity:0.3;
+  animation: drift 12s linear infinite;
+}
+@keyframes drift{
+  0%{transform: translateY(0) translateX(0);}
+  50%{transform: translateY(-60px) translateX(15px);}
+  100%{transform: translateY(-120px) translateX(-15px);}
+}
+
+/* Final page WOW text */
+.final-text{
+  font-size:44px;
+  font-weight:bold;
+  background: linear-gradient(45deg,#ff6eb4,#ffb6c1,#ffe4e1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rainbow 3s ease infinite alternate, pulse 2s ease-in-out infinite;
+  text-shadow: 2px 2px 6px rgba(255,105,180,0.6);
+  z-index:2;
+}
+
+@keyframes rainbow{
+  0%{background-position:0%;}
+  100%{background-position:100%;}
+}
+
+@keyframes pulse{
+  0%,100%{transform: scale(1);}
+  50%{transform: scale(1.05);}
+}
+
+/* Halo glow behind final text */
+.halo{
+  position:absolute;
+  width:150%; height:150%;
+  background: radial-gradient(circle, rgba(255,182,193,0.2) 0%, transparent 70%);
+  top:-25%; left:-25%;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:1;
+}
+</style>
+</head>
+<body>
+
+<div class="envelope">
+  <div class="page" id="page1"></div>
+  <div class="page" id="page2"></div>
+  <div class="page" id="page3"></div>
+  <div class="page" id="page4"></div>
+  <div class="page" id="page5"></div>
+  <div class="page" id="page6"></div> <!-- song page -->
+  <div class="page" id="page7"></div>
+  <div class="page" id="page8"><div class="halo"></div><div class="final-text">I love you Cayanggg 🤍</div></div>
+  <button class="button" id="openBtn">Open here 💌</button>
+  <audio id="loveSong" src="brunomars.mp3" preload="auto"></audio>
+</div>
+
+<script>
+const pagesText = [
+`Hii Cayanggg 🤍`,
+`These past three months may not be long, but they’ve already meant so much to me.`,
+`You’ve brought light and warmth into my life in ways I didn’t think were possible.`,
+`You already know how broken I was before, how my past left me in pieces and hopeless.`,
+`But with you, I’ve learned that love can feel safe, gentle, and real. You’ve given me hope again, slowly helping me trust and believe in happiness.`,
+`I put this song here because this song reminded me of us and it has become my favorite song right now 🎵`,
+`Thank you for being patient with me, for accepting me with all my flaws, and for choosing to stay even when I’m still healing. Being with you makes everything feel lighter, softer, and brighter.`
+];
+
+const pages = [
+  document.getElementById('page1'),
+  document.getElementById('page2'),
+  document.getElementById('page3'),
+  document.getElementById('page4'),
+  document.getElementById('page5'),
+  document.getElementById('page6'),
+  document.getElementById('page7'),
+  document.getElementById('page8')
+];
+
+const button = document.getElementById('openBtn');
+const audio = document.getElementById('loveSong');
+
+function createHeart(){
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left = 30 + Math.random()*40 + '%';
+  heart.style.bottom = '20px';
+  document.body.appendChild(heart);
+  setTimeout(()=>{
+    heart.style.width='6px'; heart.style.height='6px';
+    heart.style.borderRadius='50%'; heart.style.background='white';
+    heart.style.filter='blur(1px)'; 
+  },1200);
+  setTimeout(()=> heart.remove(),4000);
+}
+
+function createParticle(){
+  const p = document.createElement('div');
+  p.classList.add('particle');
+  p.style.left = Math.random()*100+'%';
+  p.style.top = Math.random()*100+'%';
+  document.body.appendChild(p);
+  setTimeout(()=> p.remove(),12000);
+}
+
+function typePage(pageEl, text, callback){
+  pageEl.innerHTML = '';
+  let i=0;
+  function typeChar(){
+    if(i<text.length){
+      pageEl.innerHTML += text[i];
+      if(text[i]!==' ' && Math.random()<0.2) createHeart();
+      if(text[i]!==' ' && Math.random()<0.05) createParticle();
+      pageEl.classList.add('glow');
+      setTimeout(()=> pageEl.classList.remove('glow'),200);
+      i++;
+      setTimeout(typeChar,40);
+    }else if(callback){
+      callback();
+    }
+  }
+  typeChar();
+}
+
+function showPages(idx=0){
+  if(idx >= pages.length) return;
+  pages[idx].classList.add('show','page-bounce');
+  if(idx < pages.length-1){
+    typePage(pages[idx], pagesText[idx], ()=>{
+      setTimeout(()=> showPages(idx+1),3000);
+    });
+  }else{
+    setTimeout(()=>{
+      pages[idx].classList.add('show','page-bounce');
+      finalSwirl();
+    },1500);
+  }
+}
+
+function finalSwirl(){
+  let count = 0;
+  const swirlInterval = setInterval(()=>{
+    const h = document.createElement('div');
+    h.classList.add('heart');
+    h.style.left = 45 + Math.random()*10 + '%';
+    h.style.bottom = 40 + Math.random()*20 + 'px';
+    document.body.appendChild(h);
+    setTimeout(()=>{
+      h.style.width='6px'; h.style.height='6px';
+      h.style.borderRadius='50%'; h.style.background='white';
+      h.style.filter='blur(1px)';
+    },1200);
+    setTimeout(()=> h.remove(),4000);
+    count++;
+    if(count>50) clearInterval(swirlInterval);
+  },100);
+}
+
+button.addEventListener('click',()=>{
+  button.style.display='none';
+  audio.play();
+  showPages();
+  setInterval(createHeart,500);
+  setInterval(createParticle,700);
+});
+</script>
+
+</body>
+</html>
